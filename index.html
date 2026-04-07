@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>FunPay Deals</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="header">
+        <h1>FunPay</h1>
+        <div class="theme-toggle" id="themeToggle">🌙</div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="home">🏠 Главная</button>
+        <button class="tab-btn" data-tab="profile">👤 Профиль</button>
+        <button class="tab-btn" data-tab="deals">📋 Сделки</button>
+    </div>
+
+    <div class="content">
+        <!-- Главная -->
+        <div id="home" class="tab-content active">
+            <div class="card">
+                <h2>Официальный бот FunPay</h2>
+                <p>✅ Безопасные сделки с гарантом</p>
+                <p>✅ Быстрое пополнение через CryptoBot</p>
+                <p>✅ Рейтинг и отзывы</p>
+                <button class="btn" id="startBtn">Начать сделку →</button>
+            </div>
+        </div>
+
+        <!-- Профиль -->
+        <div id="profile" class="tab-content">
+            <div class="card">
+                <div class="profile-info">
+                    <p><strong>👤 Имя:</strong> <span id="fullName">Загрузка...</span></p>
+                    <p><strong>🔖 Username:</strong> <span id="username">@...</span></p>
+                    <p><strong>⭐ Рейтинг:</strong> <span id="rating">0</span>/5</p>
+                    <p><strong>📊 Сделок:</strong> <span id="totalDeals">0</span></p>
+                    <p><strong>💰 Баланс:</strong> <span id="balance">0</span> руб.</p>
+                </div>
+                
+                <div class="balance-actions">
+                    <button class="btn" id="depositBtn">💎 Пополнить</button>
+                    <button class="btn" id="withdrawBtn">💸 Вывести</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>📝 Отзывы</h3>
+                <div id="reviewsList">Нет отзывов</div>
+            </div>
+        </div>
+
+        <!-- Сделки -->
+        <div id="deals" class="tab-content">
+            <button class="btn" id="newDealBtn">+ Новая сделка</button>
+            <div id="dealsList">Загрузка...</div>
+        </div>
+    </div>
+
+    <!-- Модальные окна -->
+    <div id="depositModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Пополнение баланса</h3>
+            <p>💎 Пополнение через CryptoBot (USDT)</p>
+            <p>⭐ Или через Telegram Stars (скоро)</p>
+            <input type="number" id="depositAmount" placeholder="Сумма в рублях">
+            <button class="btn" id="confirmDeposit">Оплатить</button>
+        </div>
+    </div>
+
+    <div id="withdrawModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Вывод средств</h3>
+            <p>⚠️ Комиссия 5%</p>
+            <select id="withdrawMethod">
+                <option value="card">💳 На карту</option>
+                <option value="usdt">🪙 USDT TRC20</option>
+                <option value="stars">⭐ Telegram Stars</option>
+            </select>
+            <input type="number" id="withdrawAmount" placeholder="Сумма">
+            <input type="text" id="withdrawAddress" placeholder="Реквизиты">
+            <button class="btn" id="confirmWithdraw">Вывести</button>
+        </div>
+    </div>
+
+    <div id="newDealModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Новая сделка</h3>
+            <input type="text" id="sellerUsername" placeholder="Username продавца">
+            <input type="text" id="productType" placeholder="Вид товара">
+            <input type="text" id="productName" placeholder="Название товара">
+            <input type="number" id="dealPrice" placeholder="Цена">
+            <button class="btn" id="confirmDeal">Создать сделку</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
